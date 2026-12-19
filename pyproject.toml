@@ -1,0 +1,48 @@
+[project]
+name = "aircanvas"
+version = "0.1.0"
+description = "Draw in the air: a gesture-driven virtual canvas powered by webcam hand tracking."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["opencv", "mediapipe", "computer-vision", "gesture-recognition", "drawing"]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    # MediaPipe removed the legacy `solutions` API in 0.10.30; hand_tracker.py needs it.
+    "mediapipe>=0.10.21,<0.10.30",
+    "pygame>=2.5",
+]
+
+[project.scripts]
+aircanvas = "aircanvas.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aircanvas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/aircanvas"]
+ignore_missing_imports = true
+warn_unused_ignores = true
