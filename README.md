@@ -1,4 +1,4 @@
-# AirCanvas
+# AirCanvas_Python:
 
 Draw in the air with your webcam. AirCanvas tracks your hands with MediaPipe and turns
 your index finger into a paintbrush. Gestures on your other hand move, scale and rotate
@@ -119,6 +119,4 @@ aircanvas/
 - Tests cover the pure logic: geometry, filters, strokes, canvas and gestures. The camera,
   window and audio are not covered by automated tests and need manual checks.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+---
